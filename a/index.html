@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seguro Auto Casco e Coberturas Completas | Cotação e Proteção Imediata</title>
+  <meta name="description" content="Proteção imediata para seu veículo com cobertura completa de casco, colisão, roubo, furto, terceiros (RCF-V) e assistência 24h. Faça sua análise rápida online.">
+  <meta name="keywords" content="seguro auto, seguro casco, cobertura compreensiva, seguro contra roubo e furto, cotação seguro auto, proteção veicular imediata, seguro terceiros RCF-V">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://seudominio.com.br/">
+  
+  <!-- Open Graph / Ads -->
+  <meta property="og:title" content="Seguro Auto Casco e Coberturas Completas | Proteção Imediata">
+  <meta property="og:description" content="Não deixe seu patrimônio exposto. Calcule agora a proteção completa de casco, terceiros e assistência 24h.">
+  <meta property="og:type" content="website">
+
+  <!-- Schema.org SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "InsuranceAgency",
+    "name": "Consultoria Especializada em Seguro Auto",
+    "description": "Cotação e consultoria de Seguro Auto Compreensivo (Casco), Colisão, Roubo, Furto e Danos a Terceiros.",
+    "areaServed": "BR"
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy-dark: #091526;
+      --navy-primary: #0f2544;
+      --navy-card: #ffffff;
+      --gold-accent: #d99b26;
+      --gold-hover: #b88019;
+      --emerald: #0d9488;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border-light: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #ffffff;
+      background-color: var(--navy-dark);
+      min-height: 100vh;
+      /* Trava em uma única dobra no desktop */
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background-image: 
+        linear-gradient(105deg, rgba(9, 21, 38, 0.94) 0%, rgba(15, 37, 68, 0.86) 55%, rgba(9, 21, 38, 0.92) 100%),
+        url('https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 1024px) {
+      body {
+        height: 100vh;
+        overflow: hidden;
+      }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 16px 24px;
+    }
+
+    .grid-hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    @media (max-width: 1023px) {
+      .grid-hero {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 20px 0;
+      }
+    }
+
+    /* Coluna Esquerda - Copy & SEO */
+    .badge-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(217, 155, 38, 0.16);
+      border: 1px solid rgba(217, 155, 38, 0.45);
+      color: #fbbf24;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 50px;
+      margin-bottom: 14px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #fbbf24;
+      border-radius: 50%;
+      box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.7);
+      animation: pulse-gold 1.8s infinite;
+    }
+
+    @keyframes pulse-gold {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(251, 191, 36, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(251, 191, 36, 0); }
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 2.8vw, 2.55rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    h1 strong, .highlight {
+      color: #fbbf24;
+      font-weight: 800;
+    }
+
+    .lead-copy {
+      font-size: 0.98rem;
+      line-height: 1.55;
+      color: #e2e8f0;
+      margin-bottom: 18px;
+    }
+
+    .lead-copy strong {
+      color: #ffffff;
+      border-bottom: 2px solid var(--gold-accent);
+    }
+
+    .coverages-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 540px) {
+      .coverages-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cov-item {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      backdrop-filter: blur(6px);
+    }
+
+    .cov-icon {
+      color: #fbbf24;
+      font-weight: 800;
+      font-size: 1rem;
+      line-height: 1.2;
+    }
+
+    .cov-text {
+      font-size: 0.83rem;
+      line-height: 1.35;
+      color: #cbd5e1;
+    }
+
+    .cov-text strong {
+      display: block;
+      color: #ffffff;
+      font-size: 0.88rem;
+      margin-bottom: 2px;
+    }
+
+    .trust-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.78rem;
+      color: #94a3b8;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 12px;
+    }
+
+    .trust-bar span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Coluna Direita - Formulário Corporativo */
+    .form-card {
+      background: var(--navy-card);
+      color: var(--text-main);
+      border-radius: 14px;
+      padding: 22px 24px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
+      border-top: 5px solid var(--gold-accent);
+    }
+
+    .form-header {
+      margin-bottom: 14px;
+    }
+
+    .form-header h2 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      line-height: 1.25;
+    }
+
+    .form-header p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 540px) {
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--navy-primary);
+      margin-bottom: 4px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1.5px solid var(--border-light);
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      color: var(--text-main);
+      background-color: #f8fafc;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--navy-primary);
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(15, 37, 68, 0.12);
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 12px 16px;
+      margin-top: 4px;
+      background: linear-gradient(135deg, #d99b26 0%, #b88019 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 8px 20px -4px rgba(217, 155, 38, 0.5);
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px -4px rgba(217, 155, 38, 0.65);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.7;
+      cursor: wait;
+    }
+
+    .lgpd-note {
+      text-align: center;
+      font-size: 0.7rem;
+      color: #64748b;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="grid-hero">
+      <!-- Lado Esquerdo: Proposta de Valor e Palavras-chave SEO -->
+      <section aria-labelledby="main-heading">
+        <div class="badge-top">
+          <span class="pulse-dot"></span>
+          Proteção Veicular Imediata • Apólice Oficial
+        </div>
+
+        <h1 id="main-heading">
+          <strong>Seguro Auto Casco</strong> e as <strong>Coberturas Mais Contratadas</strong> para Proteção Total do Seu Veículo
+        </h1>
+
+        <p class="lead-copy">
+          Garanta indenização de até <strong>100% da Tabela FIPE</strong> com emissão ágil. Blindamos seu patrimônio contra <strong>colisão, roubo, furto, perda total, danos a terceiros (RCF-V)</strong> e imprevistos na estrada com <strong>assistência 24h completa</strong>.
+        </p>
+
+        <div class="coverages-grid">
+          <article class="cov-item">
+            <span class="cov-icon">✓</span>
+            <div class="cov-text">
+              <strong>Cobertura Compreensiva (Casco)</strong>
+              Indenização integral ou parcial para colisão, incêndio, roubo, furto e fenômenos naturais.
+            </div>
+          </article>
+
+          <article class="cov-item">
+            <span class="cov-icon">✓</span>
+            <div class="cov-text">
+              <strong>Danos a Terceiros (RCF-V)</strong>
+              Cobertura essencial para danos materiais e corporais causados a outros veículos ou pessoas.
+            </div>
+          </article>
+
+          <article class="cov-item">
+            <span class="cov-icon">✓</span>
+            <div class="cov-text">
+              <strong>Assistência 24h e Guincho</strong>
+              Socorro mecânico, pane seca, troca de pneus e guincho com quilometragem estendida ou ilimitada.
+            </div>
+          </article>
+
+          <article class="cov-item">
+            <span class="cov-icon">✓</span>
+            <div class="cov-text">
+              <strong>Vidros, Faróis e Carro Reserva</strong>
+              Reparo rápido de para-brisa, retrovisores, lanternas e mobilidade garantida em caso de sinistro.
+            </div>
+          </article>
+        </div>
+
+        <div class="trust-bar">
+          <span>🔒 Vistoria Digital Simplificada</span>
+          <span>⚡ Cotação Multicálculo em Seguradoras SUSEP</span>
+          <span>📄 Guia Oficial de Coberturas Incluso</span>
+        </div>
+      </section>
+
+      <!-- Lado Direito: Formulário de Qualificação -->
+      <section class="form-card" aria-label="Formulário de Análise de Seguro Auto">
+        <div class="form-header">
+          <h2>Solicite sua Análise de Proteção Imediata</h2>
+          <p>Preencha abaixo para liberar seu cálculo personalizado e o Guia Oficial de Coberturas.</p>
+        </div>
+
+        <form id="leadForm">
+          <!-- SUBSTITUA PELA SUA CHAVE DO WEB3FORMS QUANDO DISPONÍVEL -->
+          <input type="hidden" name="access_key" value="bdf5e2f1-5680-479d-b6de-10f2e7ec7e16">
+          <input type="hidden" name="subject" value="Novo Lead - Seguro Auto Casco (Google Ads)">
+          <input type="hidden" name="from_name" value="Landing Page Seguro Auto">
+          <input type="hidden" id="lead_status" name="qualificacao_lead" value="">
+
+          <div class="form-group">
+            <label for="nome">Nome Completo *</label>
+            <input type="text" id="nome" name="nome" placeholder="Ex: Carlos Eduardo Silva" required>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="whatsapp">WhatsApp com DDD *</label>
+              <input type="tel" id="whatsapp" name="whatsapp" placeholder="(11) 99999-9999" required>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Seu Melhor E-mail *</label>
+              <input type="email" id="email" name="email" placeholder="seuemail@dominio.com" required>
+            </div>
+          </div>
+
+          <!-- Pergunta de Qualificação 1 -->
+          <div class="form-group">
+            <label for="q1_urgencia">1. Qual o seu momento atual para contratar o Seguro Auto? *</label>
+            <select id="q1_urgencia" name="momento_contratacao" required>
+              <option value="" disabled selected>Selecione uma opção...</option>
+              <option value="quente_imediato">Preciso ativar a proteção imediatamente (hoje ou nos próximos dias)</option>
+              <option value="quente_renovacao">Meu seguro está vencendo / acabei de adquirir o veículo</option>
+              <option value="frio_pesquisando">Estou apenas pesquisando valores e entendendo as coberturas</option>
+            </select>
+          </div>
+
+          <!-- Pergunta de Qualificação 2 -->
+          <div class="form-group">
+            <label for="q2_situacao">2. Qual a situação atual do veículo a ser segurado? *</label>
+            <select id="q2_situacao" name="situacao_veiculo" required>
+              <option value="" disabled selected>Selecione uma opção...</option>
+              <option value="quente_descoberto">Já estou rodando com o veículo e ele está sem seguro</option>
+              <option value="quente_com_dados">Já tenho modelo, ano e placa/CEP em mãos para cotar</option>
+              <option value="frio_futuro">Ainda não comprei o veículo / sem previsão de fechamento</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn-submit" id="submitBtn">
+            Liberar Proteção e Guia Agora →
+          </button>
+
+          <p class="lgpd-note">
+            Seus dados estão protegidos conforme a LGPD. Atendimento consultivo sem compromisso.
+          </p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    // Máscara simples para WhatsApp
+    const telInput = document.getElementById('whatsapp');
+    telInput.addEventListener('input', function (e) {
+      let x = e.target.value.replace(/\D/g, '').match(/(\d{0,2})(\d{0,5})(\d{0,4})/);
+      e.target.value = !x[2] ? x[1] : '(' + x[1] + ') ' + x[2] + (x[3] ? '-' + x[3] : '');
+    });
+
+    // Lógica de Qualificação e Envio Web3Forms
+    document.getElementById('leadForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Processando sua análise...';
+
+      const nome = document.getElementById('nome').value.trim();
+      const whatsapp = document.getElementById('whatsapp').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const q1 = document.getElementById('q1_urgencia').value;
+      const q2 = document.getElementById('q2_situacao').value;
+
+      // Regra de Qualificação:
+      // Se marcou "frio_pesquisando" OU "frio_futuro", é considerado Lead em Pesquisa (Não Qualificado para fechamento imediato).
+      // Caso contrário, é Lead Quente (Qualificado).
+      const isQualificado = !(q1 === 'frio_pesquisando' || q2 === 'frio_futuro');
+
+      document.getElementById('lead_status').value = isQualificado 
+        ? 'QUALIFICADO (Quente para Cotação)' 
+        : 'NÃO QUALIFICADO (Apenas Pesquisando - Enviado para Isca Digital)';
+
+      // Salva dados localmente para personalizar as páginas seguintes
+      sessionStorage.setItem('lead_nome', nome);
+      sessionStorage.setItem('lead_qualificado', isQualificado ? '1' : '0');
+
+      const formData = new FormData(this);
+      const accessKey = formData.get('access_key');
+
+      // Envia para o Web3Forms (caso a chave já tenha sido inserida)
+      if (accessKey && accessKey !== 'SUA_CHAVE_WEB3FORMS_AQUI') {
+        try {
+          await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            body: formData
+          });
+        } catch (err) {
+          console.error('Erro ao enviar Web3Forms:', err);
+        }
+      }
+
+      // Redirecionamento condicional conforme qualificação
+      if (isQualificado) {
+        window.location.href = 'Lead_Qualificado.html';
+      } else {
+        window.location.href = 'Obrigado.html';
+      }
+    });
+  </script>
+</body>
+</html>

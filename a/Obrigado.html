@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guia Oficial: Como Blindar Seu Veículo | Seguro Casco e Coberturas</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy-dark: #091526;
+      --navy-primary: #0f2544;
+      --gold-accent: #d99b26;
+      --danger-soft: #fef2f2;
+      --danger-border: #ef4444;
+      --danger-text: #991b1b;
+      --bg-page: #f1f5f9;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Topo de Alerta & Urgência */
+    .top-alert {
+      background: linear-gradient(90deg, #7f1d1d 0%, #991b1b 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .hero-thanks {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-primary) 100%);
+      color: #ffffff;
+      padding: 40px 20px 56px;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .tag-confirmed {
+      display: inline-block;
+      background: rgba(217, 155, 38, 0.2);
+      border: 1px solid #fbbf24;
+      color: #fbbf24;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 50px;
+      margin-bottom: 14px;
+    }
+
+    .hero-thanks h1 {
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .hero-thanks p {
+      max-width: 720px;
+      margin: 0 auto 22px;
+      color: #cbd5e1;
+      font-size: 1rem;
+    }
+
+    .btn-pdf {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #d99b26;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 14px 28px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(217, 155, 38, 0.4);
+      transition: transform 0.2s;
+    }
+
+    .btn-pdf:hover {
+      transform: translateY(-2px);
+      background: #b88019;
+    }
+
+    /* Folder / Isca Digital Interativa */
+    .folder-sheet {
+      background: #ffffff;
+      border-radius: 16px;
+      margin-top: -28px;
+      margin-bottom: 48px;
+      padding: 36px;
+      box-shadow: 0 20px 40px -15px rgba(15, 37, 68, 0.15);
+      border-top: 6px solid var(--gold-accent);
+    }
+
+    @media (max-width: 640px) {
+      .folder-sheet {
+        padding: 24px 18px;
+      }
+    }
+
+    .neuromarketing-box {
+      background: var(--danger-soft);
+      border-left: 5px solid var(--danger-border);
+      padding: 20px 22px;
+      border-radius: 8px;
+      margin-bottom: 30px;
+    }
+
+    .neuromarketing-box h2 {
+      color: var(--danger-text);
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .neuromarketing-box p {
+      font-size: 0.93rem;
+      color: #7f1d1d;
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      margin-bottom: 18px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .cards-folder {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+
+    @media (max-width: 700px) {
+      .cards-folder {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .f-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 20px;
+      background: #f8fafc;
+    }
+
+    .f-card-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--navy-primary);
+      background: #dbeafe;
+      padding: 3px 9px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .f-card h3 {
+      font-size: 1.05rem;
+      color: var(--navy-dark);
+      margin-bottom: 8px;
+    }
+
+    .f-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .risk-alert {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #b45309;
+      background: #fef3c7;
+      padding: 8px 10px;
+      border-radius: 6px;
+    }
+
+    .cta-accelerator {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-primary) 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 28px;
+      text-align: center;
+    }
+
+    .cta-accelerator h3 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      color: #fbbf24;
+    }
+
+    .cta-accelerator p {
+      font-size: 0.95rem;
+      color: #e2e8f0;
+      max-width: 650px;
+      margin: 0 auto 20px;
+    }
+
+    .btn-reavaliar {
+      display: inline-block;
+      background: #10b981;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      padding: 13px 26px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+
+    .btn-reavaliar:hover {
+      background: #059669;
+    }
+
+    /* Estilo exclusivo quando o usuário clicar em Baixar / Salvar em PDF */
+    @media print {
+      .top-alert, .btn-pdf, .cta-accelerator {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+      }
+      .hero-thanks {
+        padding: 20px;
+        background: #091526 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .folder-sheet {
+        margin-top: 0;
+        box-shadow: none;
+        padding: 16px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-alert">
+    ⚠️ ATENÇÃO: No Brasil, ocorre 1 roubo, furto ou colisão grave a cada minuto. Rodar sem cobertura de casco coloca anos de patrimônio em risco imediato.
+  </div>
+
+  <header class="hero-thanks">
+    <div class="container">
+      <span class="tag-confirmed">Material Liberado com Sucesso</span>
+      <h1><span id="userName">Olá</span>, aqui está o seu Guia Oficial de Proteção Veicular</h1>
+      <p>
+        Preparamos este folder técnico para você entender exatamente como funciona o <strong>Seguro Casco</strong> e por que adiar essa decisão pode custar <strong>10 vezes mais</strong> do que o valor de uma apólice completa.
+      </p>
+      <button class="btn-pdf" onclick="window.print()">
+        📄 Baixar / Salvar Folder em PDF Agora
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="folder-sheet">
+      <!-- Gatilho de Aversão à Perda -->
+      <div class="neuromarketing-box">
+        <h2>Por que "deixar para cotar depois" é o erro mais caro de um motorista?</h2>
+        <p>
+          O cérebro humano tende a subestimar riscos imediatos até que o imprevisto aconteça. Uma única colisão envolvendo um veículo importado de terceiro ou um furto em estacionamento pode gerar um prejuízo imediato entre <strong>R$ 35.000 e R$ 150.000</strong>. O Seguro Auto não é um custo — é a transferência imediata desse risco milionário para uma seguradora regulamentada pela SUSEP por uma fração mensal previsível.
+        </p>
+      </div>
+
+      <h2 class="section-title">As 4 Coberturas Essenciais que Todo Motorista Precisa Ter</h2>
+
+      <div class="cards-folder">
+        <div class="f-card">
+          <span class="f-card-badge">Proteção Principal</span>
+          <h3>1. Cobertura Compreensiva (Casco)</h3>
+          <p>
+            Garante indenização integral (100% da Tabela FIPE) em caso de roubo, furto, incêndio ou perda total, além de custear o reparo em oficina referenciada em colisões parciais.
+          </p>
+          <div class="risk-alert">
+            Sem essa cobertura: Você arca com 100% do prejuízo ou perde o bem financiado continuando a pagar as parcelas.
+          </div>
+        </div>
+
+        <div class="f-card">
+          <span class="f-card-badge">Blindagem Financeira</span>
+          <h3>2. Danos a Terceiros (RCF-V)</h3>
+          <p>
+            Cobre prejuízos materiais (conserto do carro de outra pessoa) e corporais causados involuntariamente a terceiros em acidentes de trânsito.
+          </p>
+          <div class="risk-alert">
+            Sem essa cobertura: Um toque na traseira de um SUV ou veículo de luxo pode bloquear suas contas judiciais.
+          </div>
+        </div>
+
+        <div class="f-card">
+          <span class="f-card-badge">Socorro Imediato</span>
+          <h3>3. Assistência 24h e Guincho</h3>
+          <p>
+            Atendimento emergencial em todo o território nacional para pane elétrica, mecânica, falta de combustível, chaveiro e reboque com km ampliada.
+          </p>
+          <div class="risk-alert">
+            Sem essa cobertura: Você e sua família ficam vulneráveis em rodovias ou bairros perigosos à noite.
+          </div>
+        </div>
+
+        <div class="f-card">
+          <span class="f-card-badge">Economia Inteligente</span>
+          <h3>4. Vidros, Faróis e Carro Reserva</h3>
+          <p>
+            Permite trocar para-brisa, faróis de LED/Xenon, retrovisores e lanternas pagando uma franquia reduzida, sem perder seu bônus anual.
+          </p>
+          <div class="risk-alert">
+            Sem essa cobertura: Um único farol moderno custa entre R$ 3.500 e R$ 9.000 na concessionária.
+          </div>
+        </div>
+      </div>
+
+      <!-- Acelerador de Jornada -->
+      <div class="cta-accelerator">
+        <h3>Não espere o imprevisto acontecer para descobrir o valor da sua tranquilidade</h3>
+        <p>
+          Mesmo que você esteja apenas pesquisando, saber o valor exato da proteção para o seu perfil leva menos de 3 minutos e não gera obrigação de compra. Antecipe sua análise agora e evite ficar descoberto.
+        </p>
+        <a href="Lead_Qualificado.html" class="btn-reavaliar">
+          Quero Ver Quanto Custa Proteger Meu Carro Agora →
+        </a>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    const nomeSalvo = sessionStorage.getItem('lead_nome');
+    if (nomeSalvo) {
+      document.getElementById('userName').textContent = nomeSalvo.split(' ')[0];
+    }
+  </script>
+</body>
+</html>

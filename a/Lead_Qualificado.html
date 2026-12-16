@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atendimento Prioritário & Guia Oficial | Seguro Auto Casco</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy-dark: #091526;
+      --navy-primary: #0f2544;
+      --gold-accent: #d99b26;
+      --whatsapp-green: #25d366;
+      --whatsapp-dark: #128c7e;
+      --bg-page: #f1f5f9;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding-bottom: 90px;
+    }
+
+    .hero-qualified {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-primary) 100%);
+      color: #ffffff;
+      padding: 44px 20px 60px;
+      text-align: center;
+      border-bottom: 4px solid var(--gold-accent);
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(37, 211, 102, 0.18);
+      border: 1px solid #25d366;
+      color: #86efac;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 50px;
+      margin-bottom: 14px;
+    }
+
+    .hero-qualified h1 {
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .hero-qualified p {
+      max-width: 720px;
+      margin: 0 auto 24px;
+      color: #e2e8f0;
+      font-size: 1rem;
+    }
+
+    .action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .btn-wpp-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--whatsapp-green);
+      color: #062814;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.96rem;
+      padding: 14px 26px;
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.35);
+      transition: transform 0.2s;
+    }
+
+    .btn-wpp-main:hover {
+      transform: translateY(-2px);
+      background: #20bd5a;
+    }
+
+    .btn-pdf-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 14px 22px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-pdf-download:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Card Central + Checklist de Cotação + PDF de Orientação */
+    .main-card {
+      background: #ffffff;
+      border-radius: 16px;
+      margin-top: -32px;
+      padding: 34px;
+      box-shadow: 0 20px 40px -15px rgba(15, 37, 68, 0.14);
+    }
+
+    @media (max-width: 640px) {
+      .main-card {
+        padding: 22px 18px;
+      }
+    }
+
+    .steps-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 5px solid var(--gold-accent);
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 30px;
+    }
+
+    .steps-box h2 {
+      font-size: 1.15rem;
+      color: var(--navy-dark);
+      margin-bottom: 8px;
+    }
+
+    .steps-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .steps-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .steps-list li {
+      background: #ffffff;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      font-size: 0.86rem;
+    }
+
+    .steps-list li strong {
+      display: block;
+      color: var(--navy-primary);
+      margin-bottom: 3px;
+    }
+
+    .guide-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .coverages-summary {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 700px) {
+      .coverages-summary {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cov-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 18px;
+    }
+
+    .cov-box h3 {
+      font-size: 1rem;
+      color: var(--navy-primary);
+      margin-bottom: 6px;
+    }
+
+    .cov-box p {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+    }
+
+    /* BOTÃO FLUTUANTE WHATSAPP COM OSCILAÇÃO EM FORMA DE SINAL (RADAR) */
+    .whatsapp-float-wrapper {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .whatsapp-tooltip {
+      background: var(--navy-dark);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 8px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      animation: float-text 2.5s ease-in-out infinite;
+    }
+
+    @media (max-width: 540px) {
+      .whatsapp-tooltip {
+        display: none;
+      }
+    }
+
+    @keyframes float-text {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(-5px); }
+    }
+
+    .whatsapp-signal-btn {
+      position: relative;
+      width: 64px;
+      height: 64px;
+      background-color: var(--whatsapp-green);
+      color: #ffffff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 8px 25px rgba(37, 211, 102, 0.55);
+      animation: wpp-breathe 2s infinite;
+    }
+
+    /* Ondas de Sinal Oscilando */
+    .whatsapp-signal-btn::before,
+    .whatsapp-signal-btn::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid var(--whatsapp-green);
+      animation: signal-wave 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+      pointer-events: none;
+    }
+
+    .whatsapp-signal-btn::after {
+      animation-delay: 1s;
+    }
+
+    @keyframes signal-wave {
+      0% {
+        transform: scale(0.95);
+        opacity: 0.9;
+      }
+      100% {
+        transform: scale(1.75);
+        opacity: 0;
+      }
+    }
+
+    @keyframes wpp-breathe {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+
+    .whatsapp-signal-btn svg {
+      width: 34px;
+      height: 34px;
+      fill: #ffffff;
+    }
+
+    @media print {
+      .action-buttons, .whatsapp-float-wrapper {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+        padding-bottom: 0;
+      }
+      .hero-qualified {
+        padding: 20px;
+        background: #091526 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .main-card {
+        margin-top: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero-qualified">
+    <div class="container">
+      <div class="status-pill">● Perfil Qualificado para Cotação Rápida</div>
+      <h1><span id="leadFirstName">Olá</span>, seu Atendimento Prioritário está Liberado!</h1>
+      <p>
+        Recebemos sua solicitação de análise para <strong>Seguro Auto Casco e Coberturas Completas</strong>. Clique no botão abaixo para iniciar sua cotação multicálculo agora mesmo pelo WhatsApp ou baixe seu PDF de orientação.
+      </p>
+
+      <div class="action-buttons">
+        <a id="mainWppLink" href="https://wa.me/5511978424925?text=Ol%C3%A1!%20Acabei%20de%20solicitar%20minha%20cota%C3%A7%C3%A3o%20de%20Seguro%20Auto%20Casco%20pelo%20site%20e%20quero%20atendimento%20priorit%C3%A1rio." target="_blank" rel="noopener noreferrer" class="btn-wpp-main">
+          Iniciar Cotação no WhatsApp (11) 97842-4925
+        </a>
+        <button class="btn-pdf-download" onclick="window.print()">
+          📄 Baixar PDF de Orientação
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="main-card">
+      <div class="steps-box">
+        <h2>Como funciona a ativação imediata da sua apólice:</h2>
+        <ul class="steps-list">
+          <li>
+            <strong>1. Análise Multicálculo</strong>
+            Comparamos até 15 seguradoras oficiais para encontrar a menor franquia e melhor cobertura de casco.
+          </li>
+          <li>
+            <strong>2. Vistoria Digital</strong>
+            Processo 100% online pelo celular (ou dispensa de vistoria em casos de renovação sem sinistro).
+          </li>
+          <li>
+            <strong>3. Cobertura Ativa</strong>
+            Após a transmissão da proposta, seu veículo já conta com protocolo oficial de proteção.
+          </li>
+        </ul>
+      </div>
+
+      <h2 class="guide-title">PDF de Orientação: O que Conferir na Sua Apólice de Seguro Auto</h2>
+
+      <div class="coverages-summary">
+        <div class="cov-box">
+          <h3>✔ Indenização de Casco (100% FIPE)</h3>
+          <p>
+            Certifique-se de que a modalidade contratada seja <strong>Valor de Mercado Referenciado (100% Tabela FIPE)</strong> para colisão, incêndio, roubo e furto, evitando defasagem na indenização.
+          </p>
+        </div>
+
+        <div class="cov-box">
+          <h3>✔ RCF-V (Danos a Terceiros)</h3>
+          <p>
+            Recomendamos limites mínimos de <strong>R$ 100.000 a R$ 200.000</strong> para Danos Materiais e Corporais, garantindo tranquilidade total em colisões urbanas.
+          </p>
+        </div>
+
+        <div class="cov-box">
+          <h3>✔ Franquia Reduzida x Obrigatória</h3>
+          <p>
+            Avalie o custo-benefício da <strong>Franquia Reduzida (50%)</strong>: com uma pequena diferença na parcela, você reduz pela metade o desembolso em reparos parciais.
+          </p>
+        </div>
+
+        <div class="cov-box">
+          <h3>✔ Assistência 24h e Vidros Completos</h3>
+          <p>
+            Inclua guincho com quilometragem adequada à sua rotina, carro reserva de 7 a 15 dias e cobertura para vidros, faróis, lanternas e retrovisores.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Botão Flutuante WhatsApp com Oscilação em Forma de Sinal -->
+  <div class="whatsapp-float-wrapper">
+    <div class="whatsapp-tooltip">Cotação Online • (11) 97842-4925</div>
+    <a id="floatWppLink" href="https://wa.me/5511978424925?text=Ol%C3%A1!%20Acabei%20de%20solicitar%20minha%20cota%C3%A7%C3%A3o%20de%20Seguro%20Auto%20Casco%20pelo%20site%20e%20quero%20atendimento%20priorit%C3%A1rio." target="_blank" rel="noopener noreferrer" class="whatsapp-signal-btn" aria-label="Falar no WhatsApp 11 97842-4925">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.588 4.458 1.706 6.4L3.1 28.8l6.584-1.726a12.74 12.74 0 0 0 6.32 1.674h.006c7.058 0 12.798-5.74 12.798-12.8 0-3.42-1.332-6.636-3.752-9.054A12.716 12.716 0 0 0 16.004 3.2zm0 23.388h-.004a10.58 10.58 0 0 1-5.394-1.476l-.386-.23-3.908 1.024 1.044-3.81-.252-.4a10.562 10.562 0 0 1-1.622-5.646c0-5.842 4.754-10.596 10.6-10.596 2.83 0 5.49 1.104 7.49 3.106a10.526 10.526 0 0 1 3.102 7.494c0 5.844-4.756 10.598-10.67 10.534zm5.814-7.936c-.318-.16-1.884-.93-2.176-1.036-.292-.106-.504-.16-.716.16-.212.318-.822 1.036-1.008 1.248-.186.212-.372.238-.69.08-.318-.16-1.344-.496-2.56-1.58-.946-.844-1.584-1.886-1.77-2.204-.186-.318-.02-.49.14-.648.144-.142.318-.372.478-.558.16-.186.212-.318.318-.53.106-.212.054-.398-.026-.558-.08-.16-.716-1.726-.982-2.364-.258-.62-.52-.536-.716-.546l-.61-.01c-.212 0-.558.08-.85.398-.292.318-1.114 1.088-1.114 2.654s1.14 3.078 1.3 3.29c.16.212 2.244 3.426 5.436 4.804.76.328 1.352.524 1.814.67.762.242 1.456.208 2.004.126.612-.092 1.884-.77 2.15-1.514.266-.744.266-1.382.186-1.514-.08-.132-.292-.212-.61-.372z"/>
+      </svg>
+    </a>
+  </div>
+
+  <script>
+    const nomeLead = sessionStorage.getItem('lead_nome');
+    if (nomeLead) {
+      const primeiroNome = nomeLead.split(' ')[0];
+      document.getElementById('leadFirstName').textContent = primeiroNome;
+
+      const msgPersonalizada = encodeURIComponent(
+        `Olá! Meu nome é ${nomeLead}. Acabei de preencher o formulário de Seguro Auto Casco no site e gostaria de fazer minha cotação prioritária.`
+      );
+      const urlWhatsApp = `https://wa.me/5511978424925?text=${msgPersonalizada}`;
+      document.getElementById('mainWppLink').href = urlWhatsApp;
+      document.getElementById('floatWppLink').href = urlWhatsApp;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atendimento Prioritário Liberado | Cotação Multicálculo Oficial</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-dark: #071120;
+      --navy-primary: #0f2544;
+      --navy-soft: #17345e;
+      --gold-accent: #d99b26;
+      --gold-light: #fef3c7;
+      --wpp-green: #25d366;
+      --wpp-dark: #16a34a;
+      --bg-page: #f1f5f9;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding-bottom: 96px;
+    }
+
+    /* Barra Superior de Status */
+    .priority-topbar {
+      background: linear-gradient(90deg, #052e16 0%, #14532d 50%, #052e16 100%);
+      color: #dcfce7;
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      border-bottom: 1px solid rgba(37, 211, 102, 0.35);
+    }
+    .priority-topbar span.blink {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: #4ade80;
+      border-radius: 50%;
+      margin-right: 6px;
+      box-shadow: 0 0 8px #4ade80;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.25); }
+    }
+
+    /* Hero de Agência */
+    .hero-agency {
+      background: radial-gradient(circle at top right, #1b3b6f 0%, var(--navy-dark) 75%);
+      color: #ffffff;
+      padding: 44px 20px 76px;
+      text-align: center;
+      border-bottom: 4px solid var(--gold-accent);
+    }
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .protocol-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(217, 155, 38, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      color: #fbbf24;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 16px;
+    }
+    .hero-agency h1 {
+      font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+    .hero-agency h1 strong {
+      color: #fbbf24;
+    }
+    .hero-agency p.subtitle {
+      max-width: 740px;
+      margin: 0 auto 24px;
+      color: #cbd5e1;
+      font-size: 1.02rem;
+    }
+
+    /* Barra de Redirecionamento Automático para WhatsApp */
+    .auto-redirect-banner {
+      max-width: 680px;
+      margin: 0 auto 22px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(37, 211, 102, 0.45);
+      border-radius: 12px;
+      padding: 14px 18px;
+      backdrop-filter: blur(8px);
+    }
+    .redirect-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: #e2e8f0;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .redirect-row strong {
+      color: #4ade80;
+    }
+    .btn-cancel-timer {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #25d366, #4ade80);
+      transition: width 1s linear;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+    .btn-wpp-hero {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #25d366 0%, #16a34a 100%);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 16px 30px;
+      border-radius: 10px;
+      box-shadow: 0 12px 28px rgba(37, 211, 102, 0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-wpp-hero:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(37, 211, 102, 0.55);
+    }
+    .btn-print-hero {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 16px 22px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .btn-print-hero:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    /* Grid Principal */
+    .main-wrapper {
+      margin-top: -42px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .main-wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card-box {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 20px 40px -15px rgba(15, 37, 68, 0.12);
+      border: 1px solid var(--border-color);
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #f1f5f9;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+    .card-header h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+    }
+    .badge-verified {
+      background: #dcfce7;
+      color: #166534;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    /* Resumo dos Dados Preenchidos pelo Lead */
+    .lead-summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 540px) {
+      .lead-summary-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .data-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .data-item.full {
+      grid-column: 1 / -1;
+    }
+    .data-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #64748b;
+      margin-bottom: 3px;
+    }
+    .data-value {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+      word-break: break-word;
+    }
+
+    /* Checklist para agilizar cotação no WhatsApp */
+    .fast-track-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 5px solid var(--gold-accent);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .fast-track-box h3 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #92400e;
+      margin-bottom: 8px;
+    }
+    .fast-track-box ul {
+      list-style: none;
+      font-size: 0.85rem;
+      color: #78350f;
+      display: grid;
+      gap: 6px;
+    }
+
+    /* Coluna Direita: Consultor & Etapas */
+    .consultant-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border-top: 5px solid var(--gold-accent);
+    }
+    .consultant-profile {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .avatar-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--navy-primary);
+      color: #fbbf24;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+      border: 2px solid var(--gold-accent);
+    }
+    .consultant-info h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+    }
+    .consultant-info p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .online-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #15803d;
+      margin-top: 3px;
+    }
+    .timeline {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+      margin: 18px 0;
+    }
+    .timeline li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 0.85rem;
+    }
+    .step-circle {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--navy-primary);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .timeline li strong {
+      display: block;
+      color: var(--navy-dark);
+    }
+    .timeline li span {
+      color: var(--text-muted);
+      font-size: 0.81rem;
+    }
+    .btn-wpp-card {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: var(--wpp-green);
+      color: #052e16;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 14px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+    }
+    .btn-wpp-card:hover {
+      background: #20bd5a;
+    }
+
+    /* Seção Guia Técnico */
+    .guide-section {
+      margin-top: 26px;
+    }
+    .cov-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 700px) {
+      .cov-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .cov-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .cov-item h4 {
+      font-size: 0.95rem;
+      color: var(--navy-primary);
+      margin-bottom: 5px;
+    }
+    .cov-item p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Botão Flutuante WhatsApp */
+    .wpp-float {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .wpp-bubble {
+      background: var(--navy-dark);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+    @media (max-width: 540px) {
+      .wpp-bubble { display: none; }
+    }
+    .wpp-circle {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: var(--wpp-green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.55);
+      animation: wppPulse 2s infinite;
+    }
+    @keyframes wppPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+    .wpp-circle svg {
+      width: 32px;
+      height: 32px;
+      fill: #ffffff;
+    }
+
+    @media print {
+      .priority-topbar, .auto-redirect-banner, .hero-ctas, .wpp-float, .btn-wpp-card {
+        display: none !important;
+      }
+      body { background: #ffffff; padding-bottom: 0; }
+      .hero-agency {
+        background: #091526 !important;
+        padding: 24px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .main-wrapper { margin-top: 16px; }
+      .card-box { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="priority-topbar">
+    <span class="blink"></span> PROTOCOLO ATIVO • SUA SOLICITAÇÃO FOI ENCAMINHADA COM PRIORIDADE MÁXIMA
+  </div>
+
+  <header class="hero-agency">
+    <div class="container">
+      <div class="protocol-badge">⚡ Atendimento Prioritário • Protocolo #<span id="protocolNumber">2026-884</span></div>
+      <h1><span id="heroFirstName">Olá</span>, seus dados já estão prontos para <strong>Cotação Imediata!</strong></h1>
+      <p class="subtitle">
+        Recebemos sua solicitação de <strong>Seguro Auto Casco e Coberturas Completas</strong>. Nossa mesa multicálculo já está pronta para comparar até 15 seguradoras oficiais SUSEP no seu WhatsApp.
+      </p>
+
+      <!-- Barra de Encaminhamento Rápido WhatsApp -->
+      <div class="auto-redirect-banner" id="redirectBox">
+        <div class="redirect-row">
+          <span>🚀 Abrindo atendimento direto no WhatsApp em <strong><span id="countdownSec">5</span>s</strong> com seus dados preenchidos...</span>
+          <button type="button" class="btn-cancel-timer" id="cancelTimerBtn">Pausar redirecionamento</button>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressBar"></div>
+        </div>
+      </div>
+
+      <div class="hero-ctas">
+        <a id="heroWppBtn" href="https://wa.me/5511978454925" target="_blank" rel="noopener noreferrer" class="btn-wpp-hero">
+          Iniciar Atendimento no WhatsApp (11) 97845-4925 →
+        </a>
+        <button type="button" class="btn-print-hero" onclick="window.print()">
+          📄 Salvar Comprovante & Guia em PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="main-wrapper">
+      <!-- Coluna Esquerda: Ficha do Lead + Checklist -->
+      <div>
+        <section class="card-box">
+          <div class="card-header">
+            <h2>Ficha de Solicitação do Cliente</h2>
+            <span class="badge-verified">✔ Dados Confirmados</span>
+          </div>
+
+          <div class="lead-summary-grid">
+            <div class="data-item">
+              <span class="data-label">Nome do Segurado</span>
+              <span class="data-value" id="resNome">Não informado</span>
+            </div>
+            <div class="data-item">
+              <span class="data-label">WhatsApp de Contato</span>
+              <span class="data-value" id="resWhatsapp">Não informado</span>
+            </div>
+            <div class="data-item">
+              <span class="data-label">E-mail Cadastrado</span>
+              <span class="data-value" id="resEmail">Não informado</span>
+            </div>
+            <div class="data-item">
+              <span class="data-label">Interesse / Origem</span>
+              <span class="data-value" id="resOrigem">Seguro Auto Casco</span>
+            </div>
+            <div class="data-item full">
+              <span class="data-label">Momento da Contratação</span>
+              <span class="data-value" id="resMomento">Ativação Prioritária</span>
+            </div>
+            <div class="data-item full">
+              <span class="data-label">Situação Atual do Veículo</span>
+              <span class="data-value" id="resSituacao">Pronto para cotação</span>
+            </div>
+          </div>
+
+          <div class="fast-track-box">
+            <h3>⚡ Para agilizar seu cálculo em menos de 3 minutos no WhatsApp:</h3>
+            <ul>
+              <li>• Tenha em mãos a <strong>Placa do veículo</strong> (ou Modelo/Ano) e o <strong>CEP de pernoite</strong>.</li>
+              <li>• Informe se há condutor principal menor de 25 anos ou bônus de renovação.</li>
+              <li>• Seus dados acima já vão preenchidos automaticamente na mensagem do WhatsApp!</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="card-box guide-section">
+          <div class="card-header">
+            <h2>Guia Oficial: O que Conferir na Sua Apólice</h2>
+          </div>
+          <div class="cov-grid">
+            <div class="cov-item">
+              <h4>✔ Indenização 100% Tabela FIPE</h4>
+              <p>Garante reembolso integral atualizado em casos de roubo, furto, incêndio ou perda total.</p>
+            </div>
+            <div class="cov-item">
+              <h4>✔ RCF-V (Danos a Terceiros)</h4>
+              <p>Cobertura essencial de R$ 100 mil a R$ 300 mil para danos materiais e corporais a terceiros.</p>
+            </div>
+            <div class="cov-item">
+              <h4>✔ Franquia Reduzida (50%)</h4>
+              <p>Reduz pela metade o valor da franquia em reparos parciais com pequeno ajuste na parcela.</p>
+            </div>
+            <div class="cov-item">
+              <h4>✔ Assistência 24h & Vidros</h4>
+              <p>Guincho estendido, carro reserva e troca de para-brisa, faróis e retrovisores sem perder bônus.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Coluna Direita: Mesa de Atendimento -->
+      <aside class="card-box consultant-card">
+        <div class="consultant-profile">
+          <div class="avatar-badge">SA</div>
+          <div class="consultant-info">
+            <h3>Especialista Seguro Auto</h3>
+            <p>Consultoria Autorizada SUSEP</p>
+            <span class="online-tag">● Online agora no WhatsApp</span>
+          </div>
+        </div>
+
+        <p style="font-size: 0.86rem; color: var(--text-muted);">
+          Sua ficha já foi enviada para nossa central. Clique no botão abaixo para abrir a conversa no WhatsApp com todos os seus dados já formatados:
+        </p>
+
+        <ul class="timeline">
+          <li>
+            <span class="step-circle">1</span>
+            <div>
+              <strong>Dados Enviados</strong>
+              <span>Suas respostas já estão prontas para o especialista.</span>
+            </div>
+          </li>
+          <li>
+            <span class="step-circle">2</span>
+            <div>
+              <strong>Multicálculo em 15 Seguradoras</strong>
+              <span>Comparação lado a lado de preço, franquia e assistências.</span>
+            </div>
+          </li>
+          <li>
+            <span class="step-circle">3</span>
+            <div>
+              <strong>Vistoria Digital & Cobertura Ativa</strong>
+              <span>Ativação rápida pelo celular com protocolo oficial.</span>
+            </div>
+          </li>
+        </ul>
+
+        <a id="sideWppBtn" href="https://wa.me/5511978454925" target="_blank" rel="noopener noreferrer" class="btn-wpp-card">
+          Enviar Meus Dados no WhatsApp Agora →
+        </a>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Botão Flutuante WhatsApp -->
+  <div class="wpp-float">
+    <div class="wpp-bubble">Atendimento Rápido • (11) 97845-4925</div>
+    <a id="floatWppBtn" href="https://wa.me/5511978454925" target="_blank" rel="noopener noreferrer" class="wpp-circle" aria-label="Falar no WhatsApp">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.588 4.458 1.706 6.4L3.1 28.8l6.584-1.726a12.74 12.74 0 0 0 6.32 1.674h.006c7.058 0 12.798-5.74 12.798-12.8 0-3.42-1.332-6.636-3.752-9.054A12.716 12.716 0 0 0 16.004 3.2zm0 23.388h-.004a10.58 10.58 0 0 1-5.394-1.476l-.386-.23-3.908 1.024 1.044-3.81-.252-.4a10.562 10.562 0 0 1-1.622-5.646c0-5.842 4.754-10.596 10.6-10.596 2.83 0 5.49 1.104 7.49 3.106a10.526 10.526 0 0 1 3.102 7.494c0 5.844-4.756 10.598-10.67 10.534zm5.814-7.936c-.318-.16-1.884-.93-2.176-1.036-.292-.106-.504-.16-.716.16-.212.318-.822 1.036-1.008 1.248-.186.212-.372.238-.69.08-.318-.16-1.344-.496-2.56-1.58-.946-.844-1.584-1.886-1.77-2.204-.186-.318-.02-.49.14-.648.144-.142.318-.372.478-.558.16-.186.212-.318.318-.53.106-.212.054-.398-.026-.558-.08-.16-.716-1.726-.982-2.364-.258-.62-.52-.536-.716-.546l-.61-.01c-.212 0-.558.08-.85.398-.292.318-1.114 1.088-1.114 2.654s1.14 3.078 1.3 3.29c.16.212 2.244 3.426 5.436 4.804.76.328 1.352.524 1.814.67.762.242 1.456.208 2.004.126.612-.092 1.884-.77 2.15-1.514.266-.744.266-1.382.186-1.514-.08-.132-.292-.212-.61-.372z"/>
+      </svg>
+    </a>
+  </div>
+
+  <script>
+    // Recuperar dados do lead salvos no sessionStorage
+    const nome = sessionStorage.getItem('lead_nome') || '';
+    const whatsapp = sessionStorage.getItem('lead_whatsapp') || '';
+    const email = sessionStorage.getItem('lead_email') || '';
+    const momento = sessionStorage.getItem('lead_momento') || '';
+    const situacao = sessionStorage.getItem('lead_situacao') || '';
+    const origem = sessionStorage.getItem('lead_origem') || 'Seguro Auto Casco';
+
+    // Gerar número de protocolo dinâmico
+    const proto = '2026-' + Math.floor(100 + Math.random() * 900);
+    document.getElementById('protocolNumber').textContent = proto;
+
+    if (nome) {
+      document.getElementById('heroFirstName').textContent = nome.split(' ')[0];
+      document.getElementById('resNome').textContent = nome;
+    }
+    if (whatsapp) document.getElementById('resWhatsapp').textContent = whatsapp;
+    if (email) document.getElementById('resEmail').textContent = email;
+    if (origem) document.getElementById('resOrigem').textContent = origem;
+    if (momento) document.getElementById('resMomento').textContent = momento;
+    if (situacao) document.getElementById('resSituacao').textContent = situacao;
+
+    // Montar mensagem completa com todos os dados preenchidos para o WhatsApp 11 97845-4925
+    const linhasMsg = [
+      `Olá! Acabei de solicitar minha *Cotação Prioritária de Seguro Auto* pelo site (Protocolo #${proto}).`,
+      ``,
+      `*Meus Dados Preenchidos:*`,
+      nome ? `• *Nome:* ${nome}` : null,
+      whatsapp ? `• *WhatsApp:* ${whatsapp}` : null,
+      email ? `• *E-mail:* ${email}` : null,
+      origem ? `• *Interesse:* ${origem}` : null,
+      momento ? `• *Momento:* ${momento}` : null,
+      situacao ? `• *Situação do Veículo:* ${situacao}` : null,
+      ``,
+      `Gostaria de receber meu comparativo multicálculo agora!`
+    ].filter(Boolean).join('\n');
+
+    const wppUrl = `https://wa.me/5511978454925?text=${encodeURIComponent(linhasMsg)}`;
+
+    document.getElementById('heroWppBtn').href = wppUrl;
+    document.getElementById('sideWppBtn').href = wppUrl;
+    document.getElementById('floatWppBtn').href = wppUrl;
+
+    // Contador de encaminhamento automático para o WhatsApp (5 segundos)
+    let seconds = 5;
+    const secEl = document.getElementById('countdownSec');
+    const barEl = document.getElementById('progressBar');
+    const cancelBtn = document.getElementById('cancelTimerBtn');
+    const redirectBox = document.getElementById('redirectBox');
+
+    const timer = setInterval(() => {
+      seconds--;
+      if (secEl) secEl.textContent = seconds;
+      if (barEl) barEl.style.width = `${(seconds / 5) * 100}%`;
+
+      if (seconds <= 0) {
+        clearInterval(timer);
+        window.location.href = wppUrl;
+      }
+    }, 1000);
+
+    cancelBtn.addEventListener('click', () => {
+      clearInterval(timer);
+      redirectBox.innerHTML = '<div class="redirect-row" style="margin-bottom:0;"><span>⏸️ Redirecionamento automático pausado. Clique no botão verde abaixo quando quiser abrir o WhatsApp.</span></div>';
+    });
+  </script>
+</body>
+</html>
